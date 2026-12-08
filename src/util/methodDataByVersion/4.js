@@ -334,9 +334,10 @@ module.exports = {
     differenceBy: {
         aliases: [],
         wrapper: false,
-        shorthand: true,
+        shorthand: {matchesProp: false, identity: false},
         chainable: true,
-        iteratee: true
+        iteratee: true,
+        iterateeIndex: 'last'
     },
     differenceWith: {
         aliases: [],
@@ -758,9 +759,10 @@ module.exports = {
     intersectionBy: {
         aliases: [],
         wrapper: false,
-        shorthand: true,
+        shorthand: {matchesProp: false, identity: false},
         chainable: true,
-        iteratee: true
+        iteratee: true,
+        iterateeIndex: 'last'
     },
     intersectionWith: {
         aliases: [],
@@ -1121,7 +1123,7 @@ module.exports = {
     keyBy: {
         aliases: [],
         wrapper: false,
-        shorthand: false,
+        shorthand: true,
         chainable: true,
         iteratee: true,
         args: 2
@@ -1201,7 +1203,7 @@ module.exports = {
     mapKeys: {
         aliases: [],
         wrapper: false,
-        shorthand: false,
+        shorthand: true,
         chainable: true,
         iteratee: true,
         args: 2
@@ -1257,7 +1259,7 @@ module.exports = {
     meanBy: {
         aliases: [],
         wrapper: false,
-        shorthand: false,
+        shorthand: true,
         chainable: false,
         iteratee: true,
         args: 2
@@ -1411,38 +1413,47 @@ module.exports = {
     orderBy: {
         aliases: [],
         wrapper: false,
-        shorthand: false,
+        shorthand: {matchesProp: false},
         chainable: true,
-        iteratee: false,
+        iteratee: true,
+        iterateeArray: true,
         args: 3
     },
     over: {
         aliases: [],
         wrapper: false,
-        shorthand: false,
+        shorthand: {identity: false},
         chainable: true,
-        iteratee: false
+        iteratee: true,
+        iterateeIndex: 0,
+        iterateeArray: 'rest'
     },
     overArgs: {
         aliases: [],
         wrapper: false,
-        shorthand: false,
+        shorthand: {identity: false},
         chainable: true,
-        iteratee: false
+        iteratee: true,
+        iterateeIndex: 1,
+        iterateeArray: 'rest'
     },
     overEvery: {
         aliases: [],
         wrapper: false,
-        shorthand: true,
+        shorthand: {identity: false},
         chainable: true,
-        iteratee: true
+        iteratee: true,
+        iterateeIndex: 0,
+        iterateeArray: 'rest'
     },
     overSome: {
         aliases: [],
         wrapper: false,
-        shorthand: true,
+        shorthand: {identity: false},
         chainable: true,
-        iteratee: true
+        iteratee: true,
+        iterateeIndex: 0,
+        iterateeArray: 'rest'
     },
     pad: {
         aliases: [],
@@ -1795,11 +1806,10 @@ module.exports = {
     sortBy: {
         aliases: [],
         wrapper: false,
-        shorthand: {
-            prop: true
-        },
+        shorthand: {matchesProp: false},
         chainable: true,
-        iteratee: true
+        iteratee: true,
+        iterateeArray: 'rest'
     },
     sortedIndex: {
         aliases: [],
@@ -2220,9 +2230,10 @@ module.exports = {
     unionBy: {
         aliases: [],
         wrapper: false,
-        shorthand: true,
+        shorthand: {matchesProp: false, identity: false},
         chainable: true,
-        iteratee: true
+        iteratee: true,
+        iterateeIndex: 'last'
     },
     unionWith: {
         aliases: [],
@@ -2383,9 +2394,10 @@ module.exports = {
     xorBy: {
         aliases: [],
         wrapper: false,
-        shorthand: true,
+        shorthand: {matchesProp: false, identity: false},
         chainable: true,
-        iteratee: true
+        iteratee: true,
+        iterateeIndex: 'last'
     },
     xorWith: {
         aliases: [],
